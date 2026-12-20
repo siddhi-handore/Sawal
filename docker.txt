@@ -1,0 +1,16 @@
+#docker
+create folder -> mkdir my-apache-project
+cd -> folder
+create file and add data -> nano index.html
+nano Dockerfile -> add in that file - 
+ FROM httpd:2.4 
+ Copy index.html /usr/local/apache2/htdocs
+#Build the Docker Image
+sudo docker build -t myimage .
+sudo docker images
+#Run the Docker Container
+sudo docker run -p 8046:80 -d myimage
+sudo docker ps 
+go to the bowser and type - localhost:8046
+sudo docker stop CONTAINER_ID
+sudo docker rm CONTAINER_ID

@@ -1,0 +1,19 @@
+#bitbucket
+1.create repo on bit bitbucket
+2.go to terminal and clone
+3.cd repo
+4.touch index.html
+5.nano index.html
+6.git add index.html
+7.git status
+8. git commit -m ""
+9. git branc fe (create new branch)
+10.git checkout fe
+11.nano style.css
+12.git add style.css -> commit -> git push origin fe ->
+13. Now they will ask for password -> paste access token
+14. click pull request -> source - fe and destination - main -> create pull request
+15. click merge
+16.git checkout main
+17.git pull origin main
+18.git log

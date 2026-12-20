@@ -1,0 +1,37 @@
+#maven
+sudo apt update
+sudo apt install maven
+mvn -version
+
+1.terminal -> mvn archetype:generate -DgroupId=com.example -DartifactId=MyApp -DinteractiveMode=false
+2.Navigate to the Project Directory -> cd DemoProject
+3.Tree or sudo apt install Tree
+4.nano pom.xml
+add this -> 
+<properties>
+ <maven.compiler.source>8</maven.compiler.source>
+ <maven.compiler.target>8</maven.compiler.target>
+
+<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+</properties>
+
+below <url> tag 
+
+5.mvn compile
+6.nano pom.xml -> add this below<dependencies> ->
+<build>
+<plugins>
+<plugin>
+<groupId>org.codehaus.mojo</groupId>
+<artifactId>exec-maven-plugin</artifactId>
+<version>3.0.0</version>
+<configuration>
+<mainClass>com.example.App</mainClass>
+</configuration>
+</plugin>
+</plugins>
+</build>
+7. mvn compile
+8. mvn exec:java
+9. mvn package
+10.java -jar target/DemoProject-1.0-SNAPSHOT.jar
