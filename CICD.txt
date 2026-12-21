@@ -1,2 +1,9 @@
 #CI 
-1.
+1. terminal -> ngrok http 8080
+2. click on the link 
+3. Sign in to jenkins
+4. create a job -> itme name -> free style pro -> git -> add git repo url -> specify branch used in git -> 
+check github hook triger -> save
+5.create weeb hook:
+ 1. settings -> webhook -> add webhook -> change payload url to terminal click link -> also add github-webhook/ at the end of link 
+ -> content type - json -> send me everything -> add webhook
