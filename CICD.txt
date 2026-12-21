@@ -1,4 +1,5 @@
 #CI 
+<<<<<<< HEAD
 1. terminal -> ngrok http 8080
 2. click on the link 
 3. Sign in to jenkins
@@ -7,3 +8,117 @@ check github hook triger -> save
 5.create weeb hook:
  1. settings -> webhook -> add webhook -> change payload url to terminal click link -> also add github-webhook/ at the end of link 
  -> content type - json -> send me everything -> add webhook
+=======
+1.# CI/CD USING JENKINS, GIT & GITHUB
+===================================
+
+1. Start Jenkins service.
+2. Open terminal.
+3. Start ngrok:
+   ngrok http 8080
+4. Copy the HTTPS forwarding URL shown by ngrok.
+5. Open the forwarding URL in Chrome.
+6. Login to Jenkins (username & password).
+7. Open Jenkins dashboard.
+8. Click New Item.
+9. Enter project name.
+10. Select Freestyle project -> OK.
+11. Open Configure.
+12. Source Code Management -> Git.
+13. Open GitHub repository -> Code -> copy HTTPS repository URL.
+14. Paste repository URL in Jenkins.
+15. Select branch to build:
+    */main   (or */master, depending on your repository)
+16. Build Triggers -> select:
+    GitHub hook trigger for GITScm polling
+17. Click Apply -> Save.
+
+# CREATE WEBHOOK ON GITHUB
+==========================
+
+18. Open GitHub repository.
+19. Settings -> Webhooks -> Add webhook.
+20. Payload URL:
+    https://YOUR-NGROK-URL/github-webhook/
+21. Replace YOUR-NGROK-URL with the current ngrok HTTPS forwarding URL.
+22. Content type -> application/json.
+23. Select Just the push event.
+24. Keep Active checked.
+25. Click Add webhook.
+26. Reload the page -> check for green tick / successful delivery.
+
+# TEST CI
+=========
+
+27. Open GitHub repository -> open index.html.
+28. Make a small change in the file.
+29. Commit changes to the configured branch (main/master).
+30. Open Jenkins -> select your job.
+31. Check Build History.
+32. Open latest build -> Console Output.
+33. Confirm that the build is successful.
+
+# CONFIGURE CD IN JENKINS
+=========================
+
+34. Jenkins -> open your job -> Configure.
+35. Scroll down to Build Steps.
+36. Click Add build step.
+37. Select Execute shell.
+38. Add deployment commands:
+
+    sudo rm -rf /var/www/html/*
+    sudo cp -r * /var/www/html/
+
+39. Click Apply -> Save.
+40. Click Build Now.
+41. Open Console Output -> check build result.
+42. Open website in browser:
+    http://localhost/
+
+# GIVE JENKINS DEPLOYMENT PERMISSION
+====================================
+
+43. Open terminal.
+44. Run:
+    sudo nautilus
+45. Enter administrator password.
+46. Open folder:
+    /var/www/html
+47. Right-click html folder -> Properties -> Permissions.
+48. Check owner/group and access permissions.
+49. Give the Jenkins service account (or approved Jenkins group) the
+    required create/write/delete access.
+50. Apply changes if required.
+
+# FINAL TEST
+============
+
+51. Change any website file in GitHub.
+52. Commit and push changes to the configured branch.
+53. GitHub webhook sends push event to Jenkins through ngrok.
+54. Jenkins job starts automatically.
+55. Jenkins fetches the latest code from GitHub.
+56. Jenkins executes the shell commands.
+57. Website files are copied to /var/www/html.
+58. Refresh the website -> verify the latest changes.
+
+# IMPORTANT NOTES
+=================
+
+- Keep ngrok running while testing the webhook.
+- If ngrok gives a new URL after restart, update the GitHub Payload URL.
+- Use the correct branch name: main or master.
+- If the GitHub repository is private, add valid Git credentials in Jenkins.
+- The command "sudo rm -rf /var/www/html/*" deletes the contents of the
+  web directory. Check the path before running it.
+- Do not make the web directory writable by everyone.
+- Jenkins may not be able to use sudo if it requires an interactive password.
+  Configure only the minimum required permissions safely.
+
+# CI/CD FLOW
+============
+
+Code change -> GitHub commit/push -> GitHub webhook -> ngrok ->
+Jenkins job trigger -> Git checkout -> Execute shell -> Deploy website.
+>>>>>>> efab8f24c3f66dce6caf233c66fde221e66e6262
