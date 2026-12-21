@@ -1,0 +1,24 @@
+#gitlab
+Login gitlab account
+go to project->create new project->select blank project->give project name->
+project url-select ur user acct->visibility level-public->project configuaration->readme->create project
+go to clone->select https clone url->
+Go to terminal -> paste git clone link -> cd enter repo
+create file -> touch file name
+open file -> nano file name -> add some data to file
+Add file on terminal -> git add file name
+commit -> git commit -m "faltu ka msg"
+create new branch -> git branch branch-name
+move to branch -> git checkout branch-name
+create a file - touch file-name -> add -> commit -> git push origin branch-name
+username -> github username
+password -> setting -> go to profile gitlab->prefernces->access - > personal access token -> 
+generate token->legacy token-> -> toekn name ->token name->select all scopes -> generate token
+paste token in password
+go to repository on gitlab
+select compare and pull req
+give tile -> create pull req 
+go to terminal -> checkout to main branch
+git pull origin main
+git log
+Chalo nikloo!!!
